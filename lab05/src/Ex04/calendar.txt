@@ -1,0 +1,95 @@
+Exercício 4 - Henrique Lopes (119954), Eduardo Rosário (119234)
+
+
+1º Padrão -> Factory Method : é criada uma família de objetos relacionados sem especificar as suas classes concretas.
+
+Este padrão é utilizado no método Calender.getInstance() que cria e retorna uma instância concreta de Calendar com base na localidade e no fuso horário do sistema.
+
+Exemplo:
+public static Calendar getInstance()
+    {
+        Calendar cal = createCalendar(TimeZone.getDefaultRef(), Locale.getDefault(Locale.Category.FORMAT));
+        cal.sharedZone = true;
+        return cal;
+    }
+
+
+public static Calendar getInstance(Locale aLocale)
+    {
+        Calendar cal = createCalendar(TimeZone.getDefaultRef(), aLocale);
+        cal.sharedZone = true;
+        return cal;
+    }
+
+
+####################################################################################################################################################################
+
+
+2º Padrão -> Builder : separa a construção de um objeto complexo de sua representação, permitindo diferentes formas de construção.
+
+A classe Calendar permite definir valores de forma fluida por meio dos métodos set().
+
+Exemplo:
+public final void set(int year, int month, int date)
+    {
+        set(YEAR, year);
+        set(MONTH, month);
+        set(DATE, date);
+    }
+
+
+public final void set(int year, int month, int date, int hourOfDay, int minute,
+                          int second)
+    {
+        set(YEAR, year);
+        set(MONTH, month);
+        set(DATE, date);
+        set(HOUR_OF_DAY, hourOfDay);
+        set(MINUTE, minute);
+        set(SECOND, second);
+    }
+
+
+####################################################################################################################################################################
+
+
+3º Padrão -> Singleton : Garante a existência de apenas uma instância de uma classe e fornece um ponto de acesso global a ela.
+
+public TimeZone getTimeZone()
+    {
+        // If the TimeZone object is shared by other Calendar instances, then
+        // create a clone.
+        if (sharedZone) {
+            zone = (TimeZone) zone.clone();
+            sharedZone = false;
+        }
+        return zone;
+    }
+
+    --
+
+    Calendar work = (Calendar)this.clone();
+        work.setLenient(true);
+
+
+    public Object clone()
+    {
+        try {
+            Calendar other = (Calendar) super.clone();
+
+            other.fields = new int[FIELD_COUNT];
+            other.isSet = new boolean[FIELD_COUNT];
+            other.stamp = new int[FIELD_COUNT];
+            for (int i = 0; i < FIELD_COUNT; i++) {
+                other.fields[i] = fields[i];
+                other.stamp[i] = stamp[i];
+                other.isSet[i] = isSet[i];
+            }
+            other.zone = (TimeZone) zone.clone();
+            return other;
+        }
+        catch (CloneNotSupportedException e) {
+            // this shouldn't happen, since we are Cloneable
+            throw new InternalError();
+        }
+    }

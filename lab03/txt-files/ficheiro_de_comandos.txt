@@ -1,0 +1,7 @@
+H
+R txt-files/flight1.txt
+P TP1920
+S TP1920 T 3
+P TP1920
+C TP1920:2
+P TP1920

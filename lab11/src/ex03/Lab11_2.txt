@@ -1,0 +1,8 @@
+java.io.InputStream
+A classe InputStream é uma classe abstrata que serve como base para todas as classes que leem dados byte a byte. O seu método principal, read(), é declarado como abstrato, o que significa que cada subclasse deve fornecer a sua própria implementação. Este método é o núcleo do processo de leitura de dados, e é a partir dele que se constroem os mecanismos concretos de leitura em subclasses como FileInputStream ou BufferedInputStream.
+
+java.util.AbstractList
+A classe AbstractList oferece uma estrutura base para implementar a interface List. Ela já fornece implementações padrão para a maioria dos métodos da interface, mas exige que as subclasses definam os métodos fundamentais como get(int index), set(int index, E element), add(int index, E element) e remove(int index). Esses métodos são essenciais para o funcionamento da lista, e a sua implementação concreta depende da forma como os dados são armazenados internamente na subclasse.
+
+java.util.AbstractMap
+De forma semelhante, AbstractMap fornece uma implementação genérica da interface Map, tratando grande parte da lógica comum com base no conjunto de entradas (entrySet). No entanto, deixa em aberto a implementação de métodos fundamentais como entrySet() e put(K key, V value), entre outros. Cabe às subclasses fornecer essas implementações específicas, de acordo com a estrutura escolhida para armazenar os pares chave-valor (por exemplo, uma tabela de hash ou uma árvore)
